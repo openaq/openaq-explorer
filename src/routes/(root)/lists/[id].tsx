@@ -27,14 +27,15 @@ export default function List() {
   };
   const [_, { toggleEditListModalOpen }] = useStore();
 
-  const { id } = useParams();
+  const params = useParams();
+  const listId = () => Number(params.id);
 
   createAsync(() => getLoggedInUser(), { deferStream: true });
 
-  const locations = createAsync(() => listLocations(Number(id)), {
+  const locations = createAsync(() => listLocations(listId()), {
     deferStream: true,
   });
-  const list = createAsync(() => getList(Number(id)), { deferStream: true });
+  const list = createAsync(() => getList(listId()), { deferStream: true });
 
   return (
     <>
@@ -80,7 +81,7 @@ export default function List() {
         <Show when={list()}>
           <EditListModal {...list()} />
         </Show>
-        <DeleteLocationModal listsId={id} />
+        <DeleteLocationModal listsId={listId()} />
       </main>
     </>
   );
