@@ -161,7 +161,7 @@ export const deleteList = action(async (formData: FormData) => {
     console.error(`delete list failed: ${err}`);
     return new Error('Failed to delete list');
   }
-  throw redirect(`/lists`, { revalidate: getUserLists.keyFor()[listsId] });
+  throw redirect(`/lists`, { revalidate: getUserLists.key });
 }, 'delete-list-action');
 
 export const getLocationById = query(async (locationsId: number) => {
